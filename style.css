@@ -1,0 +1,512 @@
+/* ======================================================= */
+/* 1. RESET DAN GLOBAL STYLING */
+/* ======================================================= */
+:root {
+    --primary-color: #1c2833; /* Deep Navy */
+    --secondary-color: #00b894; /* Vibrant Green/Teal - Aksen utama */
+    --accent-color: #3498db; /* Blue - Peluang */
+    --danger-color: #e74c3c; /* Merah - Ancaman */
+    
+    --body-bg: #fdfdfd; /* PUTIH SANGAT BERSIH */
+    --light-bg: #eaf1f1; /* TEAL SANGAT PUCHAT - Latar Belakang Bagian Konten */
+    
+    --dark-text: #343a40;
+    --light-text: #ecf0f1;
+    --border-radius: 10px; 
+    --shadow-subtle: 0 4px 10px rgba(0, 0, 0, 0.05);
+    --shadow-lift: 0 12px 25px rgba(0, 0, 0, 0.15);
+
+    /* GRADIENT UNTUK EFEK TEKS */
+    --text-gradient: linear-gradient(45deg, #00b894, #3498db, #00b894); 
+    --hero-gradient-start: #1c2833;
+    --hero-gradient-end: #0a111a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* FIX LIST: Hanya UL yang dihilangkan stylenya agar OL (penomoran) tetap berfungsi */
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+ol {
+    list-style: none; /* Kita nonaktifkan agar Porter's Five Forces bisa menggunakan custom styling */
+    padding-left: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+    color: var(--dark-text);
+    background-color: var(--body-bg); 
+    /* Background grid halus */
+    background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 1px, transparent 1px, transparent 50px), repeating-linear-gradient(90deg, rgba(0,0,0,0.01) 0px, rgba(0,0,0,0.01) 1px, transparent 1px, transparent 50px);
+    background-size: 50px 50px; 
+    background-attachment: fixed; 
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-color);
+    margin-bottom: 0.8em;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.content-padding {
+    padding: 100px 0;
+}
+
+.bg-light {
+    background-color: var(--light-bg); 
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.03); 
+}
+
+/* ======================================================= */
+/* 2. NAVIGASI DAN HERO SECTION */
+/* ======================================================= */
+
+/* ======================================================= */
+/* 2. NAVIGASI DAN HERO SECTION - REVISI UNTUK STICKY */
+/* ======================================================= */
+
+.main-header {
+    background-color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+    
+    /* PENTING: Mengaktifkan mode STICKY */
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    
+    z-index: 1000;
+    padding: 10px 0; 
+    border-bottom: 2px solid var(--secondary-color); 
+}
+
+body {
+    padding-top: 60px; /* Sesuaikan dengan tinggi header Anda */
+    /* ... kode styling body lainnya ... */
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0; 
+}
+
+.logo {
+    font-size: 2em; 
+    font-weight: 700;
+    color: var(--primary-color) !important;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 5px; 
+}
+.nav-links li a {
+    color: var(--primary-color) !important;
+    padding: 8px 12px; 
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-radius: 5px;
+    text-transform: uppercase; 
+}
+
+.nav-links li a:hover, .nav-links li a.active {
+    color: white;
+    background-color: var(--secondary-color); 
+    box-shadow: 0 2px 8px rgba(0, 184, 148, 0.4);
+}
+
+.hero-section {
+    background: linear-gradient(135deg, var(--hero-gradient-start), var(--hero-gradient-end));
+    color: white;
+    text-align: center;
+    padding: 150px 20px; 
+    min-height: 80vh; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-title {
+    font-size: 6.5em; 
+    font-weight: 900; 
+    margin-bottom: 0 !important; 
+    line-height: 1.1; 
+    letter-spacing: 3px; 
+    text-transform: uppercase; 
+    background: var(--text-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent; 
+    text-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+}
+
+.hero-tagline {
+    font-size: 1.5em;
+    color: var(--light-text);
+    margin-bottom: 5px;
+}
+
+.hero-role-main {
+    font-size: 2.2em; 
+    color: var(--secondary-color); 
+    font-weight: 700;
+    margin-top: 5px !important; 
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+/* ======================================================= */
+/* 3. ABOUT & SKILLS SECTIONS */
+/* ======================================================= */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 2fr; /* FIX LEBAR KARTU PROFIL */
+    gap: 60px;
+    align-items: flex-start;
+}
+
+.profile-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lift); 
+    padding: 50px 40px; /* FIX BESAR KOTAK */
+    text-align: center;
+    transition: transform 0.4s;
+    border: 1px solid #eee;
+}
+
+.profile-card:hover {
+    transform: translateY(-8px); 
+}
+
+/* FIX SPASI NAMA DAN PERAN DI PROFILE CARD */
+.profile-card h3.profile-name {
+    margin-bottom: 5px !important; 
+    line-height: 1.1;
+}
+
+.profile-card p.profile-title {
+    margin-top: 5px !important; 
+    font-size: 1.05em; 
+    color: #6c757d;
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.2;
+}
+
+.profile-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid var(--secondary-color);
+    box-shadow: 0 0 0 6px rgba(0, 184, 148, 0.2);
+    margin-bottom: 20px;
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+}
+
+/* TEXT ALIGN JUSTIFY */
+.profile-bio, .about-text-content p, .isu-description, .analisis-block p, .swebok-desc {
+    text-align: justify; 
+}
+
+/* TOMBOL MARI BERDISKUSI */
+.btn-secondary {
+    background-color: transparent; 
+    color: var(--secondary-color);
+    border: 2px solid var(--secondary-color); 
+    padding: 12px 25px; 
+    font-weight: 600;
+    transition: all 0.4s ease;
+    border-radius: 7px; 
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 30px !important; 
+    display: inline-block; 
+}
+.btn-secondary:hover {
+    background-color: var(--secondary-color); 
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 0 0 2px var(--secondary-color),
+                0 6px 15px rgba(0, 184, 148, 0.4);
+}
+
+
+/* SKILLS GRID & SWEBOK STYLING */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+.skill-group {
+    background-color: white;
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-subtle);
+    border-left: 6px solid transparent; 
+    transition: all 0.3s ease-in-out;
+    height: 100%;
+}
+.skill-group:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+/* Bullet Skills */
+.skill-group ul li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--secondary-color);
+}
+/* Hard Skills BORDER COLORS */
+#about .skills-grid > div:nth-child(1) { border-left-color: #3498db; } 
+#about .skills-grid > div:nth-child(2) { border-left-color: #f39c12; } 
+#about .skills-grid > div:nth-child(3) { border-left-color: #9b59b6; } 
+/* SWEBOK BORDER COLORS */
+#swebok .skills-grid > div:nth-child(1) { border-left-color: #2980b9; } 
+#swebok .skills-grid > div:nth-child(2) { border-left-color: var(--secondary-color); } 
+#swebok .skills-grid > div:nth-child(3) { border-left-color: #f39c12; } 
+#swebok .skills-grid > div:nth-child(4) { border-left-color: #e74c3c; } 
+#swebok .skills-grid > div:nth-child(5) { border-left-color: #34495e; } 
+
+
+/* KAPITA SELEKTA CARDS */
+.kapita-section h3 {
+    margin-top: 20px; 
+    margin-bottom: 30px;
+    font-size: 1.8em; 
+    text-align: center; 
+}
+.isu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+.isu-card {
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-subtle);
+    border: 1px solid #eee; 
+    transition: transform 0.4s, box-shadow 0.4s;
+    background-color: white; 
+    border-left: 5px solid transparent; 
+    height: 100%;
+}
+
+/* ======================================================= */
+/* 4. ANALISIS SECTIONS & PROJECT KP */
+/* ======================================================= */
+
+.analisis-block {
+    padding: 40px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-subtle);
+    transition: transform 0.4s, box-shadow 0.4s;
+    background-color: white;
+}
+.analisis-block:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lift);
+}
+
+.swot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+.swot-item {
+    padding: 25px;
+    border-radius: var(--border-radius);
+    color: white;
+}
+/* Warna SWOT */
+.strength { background-color: #1abc9c; } 
+.weakness { background-color: #f1c40f; } 
+.opportunity { background-color: var(--accent-color); } 
+.threat { background-color: var(--danger-color); } 
+
+.swot-item ul li { 
+    position: relative;
+    padding-left: 18px; 
+    margin-bottom: 8px; 
+    text-align: justify;
+    color: white;
+}
+.swot-item ul li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+    color: white; 
+}
+
+
+/* PROJECT KP STYLING */
+.kp-box {
+    text-align: center;
+    background: white;
+    border-radius: 15px; 
+    padding: 50px 40px; 
+    margin: 40px auto; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); 
+    max-width: 950px; 
+    border-bottom: 8px solid var(--secondary-color);
+    transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+    position: relative;
+}
+.kp-box:hover {
+    transform: scale(1.02); 
+    box-shadow: 0 15px 40px rgba(0, 184, 148, 0.3), 0 20px 50px rgba(0, 0, 0, 0.25); 
+}
+
+.kp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.1em; 
+    font-weight: 700;
+    font-style: italic;
+    color: var(--primary-color);
+    line-height: 1.4;
+    margin: 0;
+    padding: 0;
+}
+
+.isu-card:nth-child(1) { 
+    border-left-color: #2980b9; /* 1. Aktual & Relevan - Biru */
+} 
+.isu-card:nth-child(2) { 
+    border-left-color: var(--secondary-color); /* 2. Selektif & Prioritas - Teal */
+} 
+.isu-card:nth-child(3) { 
+    border-left-color: #8e44ad; /* 3. Multi-Dimensional - Ungu */
+} 
+.isu-card:nth-child(4) { 
+    border-left-color: #f39c12; /* 4. Berorientasi Solusi - Oranye */
+} 
+.isu-card:nth-child(5) { 
+    border-left-color: #34495e; /* 5. Komparatif & Kritis - Abu Gelap */
+} 
+.isu-card:nth-child(6) { 
+    border-left-color: #1abc9c; /* 6. Fleksibel & Adaptif - Turquoise */
+} 
+
+
+/* PORTER LIST */
+.porter-list li {
+    padding-left: 20px;
+    position: relative;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+.porter-list li::before {
+    content: '★'; 
+    position: absolute;
+    left: 0;
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+
+/* ======================================================= */
+/* 5. KONTAK DAN FOOTER */
+/* ======================================================= */
+.contact-info-grid {
+    display: flex;
+    justify-content: center; 
+    gap: 50px; 
+    margin-top: 50px;
+    flex-wrap: wrap; 
+}
+.contact-item {
+    background: white;
+    padding: 40px; 
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s, box-shadow 0.4s;
+    border: 1px solid #eee;
+    flex-basis: 40%; 
+    min-width: 300px;
+    text-align: center;
+}
+.contact-item:hover {
+    transform: scale(1.03); 
+    box-shadow: var(--shadow-lift);
+}
+
+.main-footer {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    padding: 30px 0;
+    text-align: center; 
+}
+
+.main-footer .container {
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    gap: 15px;
+}
+
+/* ======================================================= */
+/* 6. JS ANIMATION & RESPONSIVENESS */
+/* ======================================================= */
+.js-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.js-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 992px) {
+    .about-grid, .analisis-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-title {
+    font-size: 5em;
+    }
+    .swot-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 3.5em;
+    }
+    .section-title {
+        font-size: 2.5em;
+    }
+    .hero-role-main {
+        font-size: 1.8em;
+    }
+}
